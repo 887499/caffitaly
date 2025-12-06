@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <title>Caffitaly S14 — Quick Start Guide</title>
+
+  <style>
+    /* ========== Global ========== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,#f3f6f8 0%,#f7fafb 100%);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:16px;
+      box-sizing:border-box;
+      line-height:1.45;
+      -webkit-text-size-adjust:100%;
+      overflow-x:hidden; /* prevent horizontal scroll from overflow */
+    }
+
+    :root{
+      --accent:#2d3436;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --success:#16a34a;
+      --radius:12px;
+      --max-width:980px;
+      --gap:20px;
+      --qr-desktop:86px;
+      --qr-mobile:110px;
+    }
+
+    /* ========== Container ========== */
+    .container{
+      max-width:var(--max-width);
+      margin:0 auto;
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:0 8px 30px rgba(16,24,40,0.08);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns:1fr 360px;
+      gap:var(--gap);
+      padding:18px;
+      min-width:0; /* important so flex children can shrink */
+    }
+
+    /* ========== Header ========== */
+    header{ display:flex; gap:16px; align-items:flex-start; margin-bottom:6px; min-width:0; }
+    .title-wrap{ flex:1 1 auto; min-width:0; }
+    h1{
+      margin:0;
+      font-size:20px;
+      letter-spacing:-0.2px;
+      line-height:1.05;
+      word-break:break-word;
+      overflow-wrap:anywhere;
+    }
+    p.lead{
+      margin:8px 0 0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.35;
+      overflow-wrap:anywhere;
+      word-break:break-word;
+    }
+
+    /* ========== Main content ========== */
+    .main{ padding-top:6px; min-width:0; }
+    .section{
+      margin-bottom:14px;
+      padding:14px;
+      border-radius:10px;
+      background:#fbfdff;
+      border:1px solid rgba(16,24,40,0.03);
+      min-width:0;
+      overflow-wrap:anywhere;
+    }
+    .section h2{ margin:0 0 8px; font-size:16px; word-break:break-word; overflow-wrap:anywhere; }
+    .section p{ margin:0; color:var(--muted); font-size:15px; }
+
+    ul,ol{ margin:8px 0 0 18px; color:var(--muted); font-size:15px; line-height:1.6; }
+    li{ margin-bottom:6px; }
+
+    .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; min-width:0; }
+
+    /* ========== Sidebar ========== */
+    aside{
+      padding:14px;
+      border-radius:10px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid rgba(16,24,40,0.04);
+      height:fit-content;
+      min-width:0;
+    }
+    .card{
+      margin-bottom:12px;
+      padding:12px;
+      border-radius:10px;
+      background:linear-gradient(180deg,#ffffff,#fcfeff);
+      border:1px solid rgba(16,24,40,0.03);
+      min-width:0;
+    }
+    .muted{ color:var(--muted); font-size:13px; }
+    .pill{ display:inline-block; padding:6px 10px; border-radius:999px; background:#eef2ff; color:#3730a3; font-weight:600; font-size:12px; white-space:nowrap; }
+
+    /* ========== QR/product box ========== */
+    .qr-box{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:flex-start;
+      padding:10px;
+      border-radius:8px;
+      background:#fff;
+      border:1px solid rgba(16,24,40,0.04);
+      flex-wrap:wrap; /* allow wrapping to avoid overflow */
+      min-width:0;
+    }
+    .qr-placeholder{
+      width:var(--qr-desktop);
+      height:var(--qr-desktop);
+      flex:0 0 var(--qr-desktop);
+      border-radius:6px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(180deg,#ffffff,#f7fafb);
+      overflow:hidden;
+    }
+
+    .product-meta{
+      flex:1 1 160px; /* allow to shrink but keep reasonable width */
+      min-width:0;    /* essential to allow wrapping inside flex */
+      text-align:left;
+    }
+    .product-meta .title{
+      font-weight:700;
+      font-size:14px;
+      margin:0;
+      line-height:1.25;
+      word-break:break-word;
+      overflow-wrap:anywhere;
+    }
+    .product-meta .sub{
+      font-size:13px;
+      color:var(--muted);
+      margin-top:6px;
+      word-break:break-word;
+    }
+
+    .open-btn{
+      padding:8px 12px;
+      border-radius:8px;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:700;
+      font-size:13px;
+      white-space:nowrap;
+      flex:0 0 auto; /* don't force open button to stretch on desktop */
+      max-width:200px;
+      overflow-wrap:anywhere;
+    }
+
+    .small{ font-size:13px; color:var(--muted); }
+
+    /* ========== Actions & Buttons ========== */
+    .actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+    button, .btn{
+      border:0;
+      padding:10px 12px;
+      border-radius:10px;
+      font-weight:600;
+      font-size:15px;
+      cursor:pointer;
+      background:var(--accent);
+      color:#fff;
+      box-shadow:0 6px 18px rgba(16,24,40,0.06);
+      min-width:0;
+    }
+    .btn.secondary{ background:#fff; color:var(--accent); border:1px solid rgba(16,24,40,0.06); }
+    .links a{ color:var(--accent); text-decoration:none; font-weight:600; font-size:14px; word-break:break-word; }
+
+    footer{
+      grid-column:1 / -1;
+      padding-top:10px;
+      color:var(--muted);
+      font-size:14px;
+      border-top:1px dashed rgba(16,24,40,0.04);
+      margin-top:12px;
+      min-width:0;
+    }
+
+    /* ========== Print ========== */
+    @media print{
+      body{ padding:8px; background:white; }
+      .container{ box-shadow:none; border-radius:0; grid-template-columns:1fr; }
+      aside{ display:none; }
+      .actions{ display:none; }
+    }
+
+    /* ========== Responsive ========== */
+    @media (max-width:1000px){
+      .container{ grid-template-columns:1fr; padding:14px; gap:14px; }
+      aside{ order:2; }
+      header{ align-items:flex-start; }
+      h1{ font-size:18px; }
+      p.lead{ font-size:14px; }
+      .grid-2{ grid-template-columns:1fr; }
+    }
+
+    @media (max-width:640px){
+      :root{ --qr-desktop: var(--qr-mobile); }
+      .container{ padding:12px; gap:12px; }
+      .qr-placeholder{ width:var(--qr-mobile); height:var(--qr-mobile); flex:0 0 var(--qr-mobile); }
+      .qr-box{ align-items:center; gap:12px; }
+      .open-btn{ width:100%; order:3; flex: 1 1 100%; max-width:100%; padding:10px 12px; }
+      .product-meta{ order:2; width:100%; }
+      .qr-placeholder{ order:1; margin-bottom:6px; }
+      .actions{ flex-direction:column; }
+      button, .btn{ width:100%; }
+      .section{ padding:12px; }
+      .product-meta .title{ font-size:15px; }
+    }
+
+    @media (max-width:380px){
+      body{ padding:10px; }
+      .container{ padding:10px; gap:10px; }
+      .qr-placeholder{ width:120px; height:120px; flex:0 0 120px; }
+      h1{ font-size:17px; }
+      .product-meta .title{ font-size:14px; }
+    }
+
+    /* Utility: ensure long tokens wrap */
+    .wrap-anywhere { word-break:break-word; overflow-wrap:anywhere; }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="page-root" role="main">
+    <div class="main">
+      <header>
+        <div class="title-wrap">
+          <h1 class="wrap-anywhere">Caffitaly S14 — Quick Start Guide (Black)</h1>
+          <p class="lead wrap-anywhere">Friendly, step-by-step setup — ready for hosting and printing. Scan the product QR codes in the sidebar to order pods.</p>
+        </div>
+      </header>
+
+      <section class="section" aria-labelledby="welcome-heading">
+        <h2 id="welcome-heading">Welcome</h2>
+        <p class="muted">Thanks for giving this Caffitaly S14 machine a new home. This guide gets the new owner brewing quickly and points them to where to buy capsules, how to maintain the machine, and helpful troubleshooting tips.</p>
+      </section>
+
+      <section class="section" aria-labelledby="box-heading">
+        <h2 id="box-heading">1. What’s in the Box</h2>
+        <ul>
+          <li>Caffitaly S14 Coffee Machine (Black)</li>
+          <li>Removable 1.2 L water tank</li>
+          <li>Capsule compartment</li>
+          <li>Drip tray and grid</li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="setup-heading">
+        <h2 id="setup-heading">2. First-Time Setup</h2>
+        <ol>
+          <li><strong>Fill the water tank.</strong> Remove, fill with fresh water, and click back in place.</li>
+          <li><strong>Switch on.</strong> Press the main power button. Lights will blink while the unit heats up (usually under a minute).</li>
+          <li><strong>Run a cleaning flush (recommended).</strong> Ensure the capsule chamber is empty. Place a cup under the spout and press each coffee button (short &amp; long) once to flush water through.</li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="making-heading">
+        <h2 id="making-heading">3. Making Coffee</h2>
+        <ol>
+          <li>Lift the lever.</li>
+          <li>Insert a Caffitaly-compatible capsule.</li>
+          <li>Close the lever firmly.</li>
+          <li>Choose cup size:<br>
+            <span class="small">Short (Espresso) ~40 ml • Long (Caffè Lungo) ~80–110 ml</span>
+          </li>
+          <li>When extraction ends, lift the lever to eject the used capsule.</li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="where-heading">
+        <h2 id="where-heading">4. Where to Buy Capsules (Pods)</h2>
+        <p class="muted">The S14 uses <strong>Caffitaly system</strong> capsules (often labelled “Caffitaly System”, “Caffita” or “Caffitaly compatible”). Below are two Coles product links (QR codes in the sidebar). <strong>Woolworths does not sell compatible pods</strong>.</p>
+
+        <div class="grid-2" style="margin-top:10px">
+          <div>
+            <strong>In-store</strong>
+            <ul>
+              <li>Coles — selected Caffitaly compatible ranges (see links at right)</li>
+              <li>Specialty coffee stores — stock rotating blends</li>
+            </ul>
+          </div>
+          <div>
+            <strong>Online</strong>
+            <ul>
+              <li>Coles product pages (see QR codes)</li>
+              <li>Amazon Australia — search “Caffitaly compatible”</li>
+              <li>Specialty online retailers (example: Coffee Machine Solutions, Urban Brew)</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="muted" style="margin-top:10px"><strong>Tip:</strong> Try a few brands to find your favourite blend and roast level.</p>
+      </section>
+
+      <section class="section" aria-labelledby="clean-heading">
+        <h2 id="clean-heading">5. Cleaning & Maintenance</h2>
+        <ul>
+          <li><strong>Daily:</strong> Empty the used capsule container and rinse drip tray.</li>
+          <li><strong>Weekly:</strong> Rinse the water tank and run a water-only cycle.</li>
+          <li><strong>Descaling:</strong> Every <em>2–3 months</em> depending on water hardness — use a machine descaler (do not use vinegar).</li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="trouble-heading">
+        <h2 id="trouble-heading">6. Troubleshooting</h2>
+        <ul>
+          <li><strong>Blinking lights</strong> — heating or needs water.</li>
+          <li><strong>Weak coffee</strong> — try a different pod, clean the machine, or descale.</li>
+          <li><strong>Leaking</strong> — check water tank seating and empty drip tray.</li>
+          <li><strong>Capsule stuck</strong> — lift &amp; lower the lever firmly; if still stuck, turn off, wait, then reopen.</li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="tips-heading">
+        <h2 id="tips-heading">7. Extra Tips</h2>
+        <ul>
+          <li>Use fresh, filtered water for best flavour.</li>
+          <li>Warm your cup with a quick water flush before brewing.</li>
+          <li>For milk drinks, pair with a small milk frother (standalone devices are widely available).</li>
+        </ul>
+      </section>
+
+      <footer>
+        <strong>Thanks!</strong> Want a printable single-page “cheat sheet” or a version with a personal welcome message? Tell me which style and I’ll adjust the hosted page.
+      </footer>
+    </div>
+
+    <aside aria-label="Buy pods and actions">
+      <div class="card" role="region" aria-label="Product info">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;min-width:0">
+          <div style="min-width:0">
+            <div class="pill">Caffitaly S14</div>
+            <div style="margin-top:8px;font-weight:700">Quick Setup</div>
+            <div class="small muted">A simple starter for the new owner</div>
+          </div>
+          <div style="text-align:right;min-width:68px">
+            <div style="font-size:13px;color:var(--muted)">Model</div>
+            <div style="font-weight:800">S14 — Black</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" role="region" aria-label="Buy pods at Coles">
+        <div style="font-weight:700;margin-bottom:10px">Buy pods at Coles</div>
+
+        <!-- Product 1 -->
+        <div class="qr-box" style="margin-bottom:10px" id="prod1-box">
+          <div class="qr-placeholder" id="qrcode1" aria-hidden="true"></div>
+          <div class="product-meta">
+            <p class="title wrap-anywhere">St Remio — Expressi/Caffitaly Supreme (10 pack)</p>
+            <p class="sub wrap-anywhere">Coles product page</p>
+          </div>
+          <div style="margin-left:8px">
+            <a class="open-btn" id="prod1-open" href="https://www.coles.com.au/product/st-remio-coffee-expressicaffitaly-supreme-capsules-10-pack-3513464" target="_blank" rel="noopener">Open</a>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="qr-box" id="prod2-box">
+          <div class="qr-placeholder" id="qrcode2" aria-hidden="true"></div>
+          <div class="product-meta">
+            <p class="title wrap-anywhere">St Remio — Expressi/Caffitaly Classic (10 pack)</p>
+            <p class="sub wrap-anywhere">Coles product page</p>
+          </div>
+          <div style="margin-left:8px">
+            <a class="open-btn" id="prod2-open" href="https://www.coles.com.au/product/st-remio-coffee-expressicaffitaly-compatible-classic-capsules-10-pack-3224886" target="_blank" rel="noopener">Open</a>
+          </div>
+        </div>
+
+        <div class="small muted" style="margin-top:10px">Tap <strong>Open</strong> to go to Coles, or scan the QR with your phone to open each product page immediately.</div>
+      </div>
+
+      <div class="card" role="region" aria-label="Actions">
+        <div style="font-weight:700;margin-bottom:8px">Actions</div>
+        <div class="actions">
+          <button id="printBtn" aria-label="Print or save as PDF">Print / Save PDF</button>
+          <button id="copyBtn" class="btn secondary" aria-label="Copy content to clipboard">Copy content</button>
+        </div>
+      </div>
+
+      <div class="card" role="region" aria-label="Quick links">
+        <div style="font-weight:700;margin-bottom:6px">Quick Links</div>
+        <div class="links">
+          <a href="https://www.coles.com.au" target="_blank" rel="noopener">Coles</a><br/>
+          <a href="https://www.amazon.com.au" target="_blank" rel="noopener">Amazon AU</a>
+        </div>
+      </div>
+
+      <div class="small muted" style="margin-top:8px">Made for the new owner — hosted, printable, and easy to share.</div>
+    </aside>
+  </div>
+
+  <!-- QRCode library from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    (function(){
+      var prod1 = 'https://www.coles.com.au/product/st-remio-coffee-expressicaffitaly-supreme-capsules-10-pack-3513464';
+      var prod2 = 'https://www.coles.com.au/product/st-remio-coffee-expressicaffitaly-compatible-classic-capsules-10-pack-3224886';
+
+      function computeQrSize(){
+        var el = document.querySelector('.qr-placeholder');
+        if (!el) return 120;
+        var w = el.clientWidth || parseInt(getComputedStyle(el).width,10) || 120;
+        var sz = Math.max(80, Math.min(220, Math.round(w)));
+        return sz;
+      }
+
+      function renderQrs(){
+        try {
+          if (!window.QRCode) throw new Error('QRCode lib missing');
+          var size = computeQrSize();
+          var q1 = document.getElementById('qrcode1');
+          var q2 = document.getElementById('qrcode2');
+          q1.innerHTML = '';
+          q2.innerHTML = '';
+          new QRCode(q1, { text: prod1, width: size, height: size, colorDark: "#111827", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H });
+          new QRCode(q2, { text: prod2, width: size, height: size, colorDark: "#111827", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H });
+        } catch (err) {
+          document.getElementById('qrcode1').textContent = prod1;
+          document.getElementById('qrcode2').textContent = prod2;
+          console.warn('QR generation failed:', err);
+        }
+      }
+
+      renderQrs();
+      var resizeTimer;
+      window.addEventListener('resize', function(){ clearTimeout(resizeTimer); resizeTimer = setTimeout(renderQrs, 160); });
+
+      document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+
+      document.getElementById('copyBtn').addEventListener('click', async function(){
+        try {
+          var nodes = document.querySelectorAll('.main .section');
+          var textParts = [];
+          nodes.forEach(function(n){
+            var h = n.querySelector('h2');
+            if (h) textParts.push(h.innerText.trim());
+            var lis = n.querySelectorAll('li');
+            if (lis.length){
+              lis.forEach(function(li){ textParts.push('• ' + li.innerText.trim()); });
+            } else {
+              var p = n.querySelector('p');
+              if (p) textParts.push(p.innerText.trim());
+            }
+            textParts.push('');
+          });
+          textParts.push('Where to buy pods:');
+          textParts.push('• Coles - St Remio Supreme (10-pack): ' + prod1);
+          textParts.push('• Coles - St Remio Classic (10-pack): ' + prod2);
+          textParts.push('• Woolworths: No compatible pods available.');
+          var out = textParts.join('\n\n');
+          await navigator.clipboard.writeText(out);
+          var old = document.getElementById('copyBtn').innerText;
+          document.getElementById('copyBtn').innerText = 'Copied!';
+          setTimeout(function(){ document.getElementById('copyBtn').innerText = old; },1400);
+        } catch (err) {
+          alert('Copy failed — please select and copy manually.');
+        }
+      });
+
+      document.getElementById('prod1-open').setAttribute('aria-label','Open Coles product - St Remio Supreme (opens in new tab)');
+      document.getElementById('prod2-open').setAttribute('aria-label','Open Coles product - St Remio Classic (opens in new tab)');
+
+    })();
+  </script>
+</body>
+</html>
